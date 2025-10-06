@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'OptimusPrinceps';
+  src: url('/fonts/OptimusPrinceps.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OptimusPrinceps';
+  src: url('/fonts/OptimusPrincepsSemiBold.ttf') format('truetype');
+  font-weight: 600;
+  /* SemiBold */
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {}
+
+h1,
+h2,
+h3 {
+  font-family: 'OptimusPrinceps', serif;
+  letter-spacing: .02em;
+}
+
+/* Icono genérico coloreable con currentColor */
+.icon {
+  display: inline-block;
+  width: 1rem;
+  /* cámbialo con h-5 w-5 si quieres */
+  height: 1rem;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}

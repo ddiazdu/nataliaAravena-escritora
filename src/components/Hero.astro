@@ -1,0 +1,139 @@
+<section class="relative overflow-hidden">
+    <!-- Video de fondo -->
+    <video
+        id="heroVideo"
+        class="absolute inset-0 h-full w-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+    >
+        <source src="/videos/hero.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Overlays para legibilidad -->
+    <div class="absolute inset-0 bg-[#0f0e0f]/55"></div>
+    <div
+        class="absolute inset-0 pointer-events-none"
+        style="
+      background:
+        radial-gradient(800px 420px at 90% -10%, rgba(255,128,102,.20), transparent 42%),
+        radial-gradient(720px 380px at -10% -20%, rgba(132,94,194,.22), transparent 45%);
+    "
+        aria-hidden="true"
+    >
+    </div>
+
+    <!-- Contenido -->
+    <div
+        class="relative mx-auto max-w-7xl px-4
+           min-h-[100svh] grid items-center gap-10
+           md:grid-cols-2 pt-28 md:pt-32 pb-12"
+    >
+        <!-- Columna izquierda: nombre grande -->
+        <div>
+            <h1
+                class="font-display text-5xl md:text-7xl leading-tight tracking-[.01em] text-primary"
+            >
+                Natalia <span class="whitespace-nowrap text-primary"
+                    >Aravena</span
+                >
+            </h1>
+
+            <div class="mt-6 flex gap-3">
+                <a
+                    href="/libros"
+                    class="rounded-xl px-5 py-3 bg-accent1 hover:bg-accent2 text-white font-semibold"
+                >
+                    Ver libros
+                </a>
+                <a
+                    href="/blog"
+                    class="rounded-xl px-5 py-3 bg-white/10 hover:bg-white/15 text-white"
+                >
+                    Blog
+                </a>
+            </div>
+        </div>
+
+        <!-- Columna derecha: texto + redes -->
+        <div class="max-w-prose md:justify-self-end">
+            <p class="text-white/85">
+                Escritora chilena de <em>terror</em>, <em>romance</em> y <em
+                    >fantasía</em
+                >. En su blog encontrarás reseñas de libros que otros autores le
+                comparten y reflexiones sobre su proceso creativo. Únete al
+                newsletter para enterarte de lanzamientos y novedades.
+            </p>
+
+            <ul class="mt-6 flex flex-wrap gap-3 text-sm">
+                <li>
+                    <a
+                        href="#"
+                        class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 hover:bg-white/15 text-accent1"
+                        aria-label="Instagram"
+                    >
+                        <span
+                            class="icon"
+                            style="-webkit-mask-image:url('/icons/instagram.svg'); mask-image:url('/icons/instagram.svg');"
+                        ></span>
+                        <span class="sr-only">Instagram</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="#"
+                        class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 hover:bg-white/15 text-accent1"
+                        aria-label="Goodreads"
+                    >
+                        <span
+                            class="icon"
+                            style="-webkit-mask-image:url('/icons/goodreads.svg'); mask-image:url('/icons/goodreads.svg');"
+                        ></span>
+                        <span class="sr-only">Goodreads</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="#"
+                        class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 hover:bg-white/15 text-accent1"
+                        aria-label="Facebook"
+                    >
+                        <span
+                            class="icon"
+                            style="-webkit-mask-image:url('/icons/facebook.svg'); mask-image:url('/icons/facebook.svg');"
+                        ></span>
+                        <span class="sr-only">Facebook</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="#"
+                        class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 hover:bg-white/15 text-accent1"
+                        aria-label="TikTok"
+                    >
+                        <span
+                            class="icon"
+                            style="-webkit-mask-image:url('/icons/tiktok.svg'); mask-image:url('/icons/tiktok.svg');"
+                        ></span>
+                        <span class="sr-only">TikTok</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <style>
+        /* Respeta reduce motion: oculta el video y usa solo poster/overlays */
+        @media (prefers-reduced-motion: reduce) {
+            #heroVideo {
+                display: none;
+            }
+        }
+    </style>
+</section>

@@ -1,0 +1,77 @@
+<!-- Overlay + Panel ocultos por defecto.
+     Usamos data-open en el contenedor para mostrar/ocultar con Tailwind. -->
+<div
+    id="mobileMenu"
+    data-open="false"
+    class="md:hidden fixed inset-0 z-[60] pointer-events-none"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+>
+    <!-- overlay -->
+    <div
+        class="absolute inset-0 bg-black/60 opacity-0 transition-opacity"
+        data-el="overlay"
+    >
+    </div>
+
+    <!-- panel -->
+    <nav
+        class="absolute right-0 top-0 h-full w-72 max-w-[80%] translate-x-full bg-[#151419] border-l border-white/10 p-6 transition-transform"
+        data-el="panel"
+    >
+        <div class="flex items-center justify-between">
+            <span class="font-display text-lg">Menú</span>
+            <button
+                id="menuClose"
+                class="rounded-xl px-3 py-2 bg-white/10 hover:bg-white/15"
+                aria-label="Cerrar menú"
+            >
+                ✕
+            </button>
+        </div>
+
+        <ul class="mt-6 space-y-3">
+            <li>
+                <a class="block py-2 text-white/90 hover:text-white" href="/"
+                    >Inicio</a>
+            </li>
+            <li>
+                <a
+                    class="block py-2 text-white/90 hover:text-white"
+                    href="/libros">Libros</a>
+            </li>
+            <li>
+                <a
+                    class="block py-2 text-white/90 hover:text-white"
+                    href="/blog">Blog</a>
+            </li>
+            <li>
+                <a
+                    class="block py-2 text-white/90 hover:text-white"
+                    href="/sobre-mi">Sobre mí</a>
+            </li>
+            <li class="pt-2">
+                <a
+                    href="#newsletter"
+                    class="inline-flex rounded-xl px-4 py-2 bg-accent1 hover:bg-accent2 text-white text-sm font-semibold"
+                >
+                    Suscríbete
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <style>
+        /* estados controlados por data-open */
+        #mobileMenu[data-open="true"] {
+            pointer-events: auto;
+        }
+        #mobileMenu[data-open="true"] [data-el="overlay"] {
+            opacity: 1;
+        }
+        #mobileMenu[data-open="true"] [data-el="panel"] {
+            transform: translateX(0);
+        }
+    </style>
+</div>
